@@ -1,4 +1,25 @@
 ```cs
+public interface IRocket
+{
+    string Name { get; set; }
+    double Fuel { get; set; }
+
+    void Launch();
+}
+
+[Intercept(typeof(IRocket))]
+public class Rocket: IRocket
+{
+    [CheckFuel]
+    public double Fuel { get; set; }
+    public string Name { get; set; }
+
+    public void Launch()
+    {
+        System.Console.WriteLine("Launching rocket in 3...2.....1 🚀");
+    }
+}
+
 public class CheckFuelAttribute: PropertyInterceptorAttribute
 {
 
